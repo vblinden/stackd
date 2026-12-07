@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-07
+
 ### Changed
 
 - **Breaking:** stackd is rewritten in Go and ships as a native binary. PHP, Composer and the PHAR are no longer used or supported.
+- GitHub Actions builds `stackd-darwin-arm64` and `stackd-darwin-amd64` on each `v*` tag and attaches them (plus checksums) to the release.
 - If you use autostart, run `stackd autostart enable` once to replace the old PHP login script.
 
 ### Fixed
@@ -128,6 +131,7 @@ Restart existing instances with `stackd restart <service>` to pick up the new se
 
 - First public release: named local instances of MySQL, MariaDB, PostgreSQL, Valkey, Mailpit, Meilisearch, and MinIO for Laravel development on macOS.
 
+[2.0.0]: https://github.com/vblinden/stackd/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/vblinden/stackd/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/vblinden/stackd/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/vblinden/stackd/compare/v1.0.10...v1.1.0
