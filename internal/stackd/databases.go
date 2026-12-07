@@ -129,11 +129,14 @@ func (f mysqlFamily) createDatabase(i Instance, name string) error {
 func (f mysqlFamily) config(i Instance, basedir string, extra ...string) error {
 	lines := []string{
 		"[mysqld]", "bind-address = " + bindAddress, "port = " + strconv.Itoa(i.Port),
-		"datadir = " + f.paths.data(i), "socket = " + f.socket(i), "pid-file = " + f.paths.pidFile(i),
+		"datadir = " + f.paths.data(i), "socket = " + f.socket(i),
+		"pid-file = " + f.paths.instance(i) + "/mysqld.pid",
 		"log-error = " + f.paths.logs(i) + "/error.log", "character-set-server = utf8mb4",
 		"collation-server = utf8mb4_unicode_ci", "skip-name-resolve", "skip-log-bin",
-		"performance_schema = OFF", "innodb_buffer_pool_size = 128M", "innodb_log_buffer_size = 8M",
-		"innodb_flush_log_at_trx_commit = 2", "table_open_cache = 200", "thread_cache_size = 8",
+		"performance_schema = OFF", "innodb_buffer_pool_size = 64M", "innodb_log_buffer_size = 2M",
+		"innodb_flush_log_at_trx_commit = 2", "key_buffer_size = 16K",
+		"table_open_cache = 200", "table_definition_cache = 400", "thread_cache_size = 8",
+		"tmp_table_size = 8M", "max_heap_table_size = 8M",
 		"max_connections = 50", "basedir = " + basedir,
 	}
 	lines = append(lines, extra...)
@@ -400,7 +403,7 @@ func (s mariadb) install() error {
 }
 
 func (s mariadb) writeConfig(i Instance) error {
-	return s.family().config(i, s.prefix(), "aria_pagecache_buffer_size = 8M", "key_buffer_size = 8M")
+	return s.family().config(i, s.prefix(), "aria_pagecache_buffer_size = 8M")
 }
 
 func (s mariadb) provision(i Instance) error {

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- MySQL/MariaDB defaults use a 64M InnoDB buffer pool and tighter local caches (`key_buffer`, log buffer, temp tables, table definition cache) to cut idle RSS. Restart existing instances to pick this up.
+- MySQL/MariaDB write their server pid to `mysqld.pid` instead of overwriting stackd's `process.pid`, so `stackd stop` / `restart` can reliably signal the process.
+
 ## [2.0.0] - 2026-12-07
 
 ### Changed
