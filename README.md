@@ -4,7 +4,7 @@
 
 Create global named instances of MySQL, MariaDB, PostgreSQL, Valkey, Mailpit, Meilisearch, and MinIO — then connect any Laravel or Next.js project to them. Built to sit alongside [Laravel Valet](https://laravel.com/docs/valet). Native binaries by default; official Docker images if you want them.
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%E2%80%938.5-777BB4?style=flat-square)](https://www.php.net/)
+[![Go](https://img.shields.io/github/go-mod/go-version/vblinden/stackd?style=flat-square)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS-lightgrey?style=flat-square)](#requirements)
 [![Latest](https://img.shields.io/github/v/release/vblinden/stackd?style=flat-square)](https://github.com/vblinden/stackd/releases)
@@ -22,7 +22,6 @@ Create global named instances of MySQL, MariaDB, PostgreSQL, Valkey, Mailpit, Me
 ## Requirements
 
 - macOS
-- PHP 8.2–8.5
 - [Xcode Command Line Tools](https://developer.apple.com/xcode/resources/) (Valkey / MariaDB compile, native runtime only)
 - `cmake` and OpenSSL for MariaDB (stackd can install these via Homebrew when prompted)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) only if you switch the runtime to Docker
@@ -30,27 +29,26 @@ Create global named instances of MySQL, MariaDB, PostgreSQL, Valkey, Mailpit, Me
 
 ## Installation
 
-### Via Composer (recommended)
-
-```bash
-composer global require vblinden/stackd
-```
-
-This installs the prebuilt PHAR from the package (`builds/stackd`). Make sure Composer's global `bin` directory is on your `PATH`.
-
-### PHAR
-
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vblinden/stackd/master/bin/install.sh | bash
 ```
 
-Or install manually:
+Or build from source (Go 1.27+):
 
 ```bash
-curl -fsSL https://github.com/vblinden/stackd/releases/latest/download/stackd -o stackd
-chmod +x stackd
-sudo mv stackd /usr/local/bin/stackd
-stackd doctor
+go build -o stackd .
+```
+
+### Upgrading from the PHP version
+
+Existing instances in `~/.stackd` keep working. Remove the old package, install the new binary, and rewrite the login script if you use autostart:
+
+```bash
+composer global remove vblinden/stackd
+```
+
+```bash
+stackd autostart enable
 ```
 
 ## Default credentials
@@ -163,15 +161,17 @@ Binaries are fetched the first time you create a service. MariaDB and Valkey com
 
 Services are tuned for local macOS use: smaller memory footprints, less aggressive disk sync, and background process priority so idle instances are easier on battery. Restart existing instances (`stackd restart <service>`) to pick up the new settings.
 
-## Building a PHAR
+## Development
 
 ```bash
-composer install
-php stackd app:build stackd --build-version=v1.2.0
-php builds/stackd --version
+go test ./...
 ```
 
-Commit `builds/stackd` before tagging. Packagist serves that PHAR via `composer global require`; tagged releases (`v*`) also attach it to the GitHub release.
+```bash
+go build -ldflags "-X main.version=v2.0.0" -o stackd .
+```
+
+Pushing a `v*` tag builds Apple Silicon and Intel binaries and attaches them to the GitHub release.
 
 ## Changelog
 

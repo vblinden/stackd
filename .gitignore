@@ -1,13 +1,9 @@
-/vendor/
-/node_modules/
+/stackd
+/dist/
 
 /.env
 /.env.*
 !.env.example
-
-/.phpunit.cache
-/.phpunit.result.cache
-/phpunit.xml
 
 /.idea/
 /.vscode/
@@ -19,16 +15,3 @@
 
 .DS_Store
 Thumbs.db
-
-/build/
-/builds/*
-!/builds/stackd
-/stackd.phar
-/dumps/
-
-composer.phar
-/auth.json
-
-.phpactor.json
-.php-cs-fixer.cache
-.pint.cache

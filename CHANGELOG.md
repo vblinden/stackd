@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** stackd is rewritten in Go and ships as a native binary. PHP, Composer and the PHAR are no longer used or supported.
+- If you use autostart, run `stackd autostart enable` once to replace the old PHP login script.
+
+### Fixed
+
+- Mailpit downloads on Intel Macs use the `darwin-amd64` release name.
+
 ## [1.2.0] - 2026-08-17
 
 ### Added

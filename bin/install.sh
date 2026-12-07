@@ -10,24 +10,25 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 1
 fi
 
-if ! command -v php >/dev/null 2>&1; then
-  echo "PHP is required to run stackd." >&2
-  exit 1
-fi
-
 if ! command -v curl >/dev/null 2>&1; then
   echo "curl is required to download stackd." >&2
   exit 1
 fi
 
+case "$(uname -m)" in
+  arm64) ARCH="arm64" ;;
+  x86_64) ARCH="amd64" ;;
+  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+esac
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "Downloading latest stackd release..."
-curl -fsSL "https://github.com/${REPO}/releases/latest/download/stackd" -o "${TMP}/${BINARY_NAME}"
+curl -fsSL "https://github.com/${REPO}/releases/latest/download/stackd-darwin-${ARCH}" -o "${TMP}/${BINARY_NAME}"
 chmod +x "${TMP}/${BINARY_NAME}"
 
-php "${TMP}/${BINARY_NAME}" --version >/dev/null
+"${TMP}/${BINARY_NAME}" --version >/dev/null
 
 TARGET="${INSTALL_DIR}/${BINARY_NAME}"
 
