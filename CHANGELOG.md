@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-07
+
 ### Changed
 
 - MySQL/MariaDB defaults use a 64M InnoDB buffer pool and tighter local caches (`key_buffer`, log buffer, temp tables, table definition cache) to cut idle RSS. Restart existing instances to pick this up.
@@ -136,6 +138,7 @@ Restart existing instances with `stackd restart <service>` to pick up the new se
 
 - First public release: named local instances of MySQL, MariaDB, PostgreSQL, Valkey, Mailpit, Meilisearch, and MinIO for Laravel development on macOS.
 
+[2.0.1]: https://github.com/vblinden/stackd/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/vblinden/stackd/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/vblinden/stackd/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/vblinden/stackd/compare/v1.1.0...v1.1.1
